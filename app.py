@@ -30,19 +30,24 @@ app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
 # Global model variable (load once at startup)
 model = None
 
+# Global model variable (load once at startup)
+model = None
+
 def load_detection_model():
-    """Load the trained model - update the path to your model"""
+    """Load the trained model"""
     global model
     try:
-        # Update this path to your actual model location
-        model_path = 'model.keras'  # Place your model file here
+        model_path = 'model.keras'
         model = load_model(model_path)
         print(f"Model loaded successfully from {model_path}")
         return True
     except Exception as e:
         print(f"Error loading model: {e}")
-        print("Please ensure your model file is in the correct location")
         return False
+
+# Call at module level so Gunicorn loads the model on startup
+load_detection_model()
+
 
 def preprocess_image(image_bgr):
     """Resize & normalize for the model"""
