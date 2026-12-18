@@ -1,8 +1,9 @@
-Flask
+flask
 flask-cors
-opencv-python-headless
-numpy
-tensorflow
-Pillow
-reportlab
 gunicorn
+numpy
+opencv-python-headless
+tensorflow-cpu
+reportlab
+werkzeug
+pillow
